@@ -1,0 +1,35 @@
+STREET RACING NRG — PWA privée avec mot de passe
+=================================================
+
+Contenu :
+- index.html : jeu
+- manifest.webmanifest : installation PWA
+- sw.js : cache de l'application
+- icon-192.png / icon-512.png : icônes
+- _worker.js : contrôle d'accès serveur (HTTP Basic Auth)
+
+Protection :
+- Le nom d'utilisateur est : nrg
+- Le mot de passe est à choisir par toi dans Cloudflare Pages, sous forme de secret nommé NRG_PASSWORD.
+- Ne m'envoie jamais ton mot de passe.
+- Le mot de passe n'est pas écrit dans les fichiers du jeu : il est stocké comme secret côté serveur.
+- La protection est vérifiée côté serveur avant de servir les fichiers.
+
+IMPORTANT POUR LE DÉPLOIEMENT :
+Le fichier _worker.js utilise le mode avancé Cloudflare Pages et la liaison ASSETS.
+Pour que le Worker soit exécuté, déploie ce projet avec l'intégration Git (GitHub) comme indiqué dans la documentation Cloudflare.
+Un simple glisser-déposer statique ne suffit pas pour activer ce contrôle d'accès.
+
+Étapes générales :
+1. Extraire cette archive sur l'iPhone dans Fichiers.
+2. Créer un dépôt GitHub privé et y téléverser les fichiers extraits à la racine.
+3. Dans Cloudflare, créer un projet Pages connecté à ce dépôt GitHub.
+4. Dans les paramètres du projet Pages > Variables et secrets, ajouter un secret chiffré :
+   Nom : NRG_PASSWORD
+   Valeur : ton propre mot de passe fort (ne pas le partager).
+5. Déployer le projet.
+6. Ouvrir l'adresse HTTPS dans Safari, entrer l'identifiant nrg et ton mot de passe, puis Partager > Ajouter à l'écran d'accueil.
+
+Sauvegardes :
+Les scores, crédits et améliorations sont stockés localement dans Safari sur ton iPhone.
+Ne supprime pas les données du site si tu veux conserver ta progression.
